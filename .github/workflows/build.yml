@@ -30,7 +30,7 @@ jobs:
           if ("${{ github.ref }}" -like "refs/tags/v*") {
             $v = "${{ github.ref_name }}".TrimStart("v")
           } else {
-            $v = "0.1.${{ github.run_number }}"
+            $v = "1.0.${{ github.run_number }}"
           }
           "value=$v" >> $env:GITHUB_OUTPUT
           Write-Host "Version : $v"
