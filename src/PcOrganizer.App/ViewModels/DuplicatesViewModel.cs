@@ -117,6 +117,9 @@ public sealed partial class DuplicatesViewModel : ObservableObject
             IsScanning = false;
             ProgressText = "";
         }
+        // Après la fin du scan : résumé et bouton « Envoyer à la Corbeille » mis à jour
+        if (!_cts.IsCancellationRequested) Refresh();
+        else RecycleText = "Envoyer à la Corbeille";
     }
 
     public void Cancel() => _cts?.Cancel();
