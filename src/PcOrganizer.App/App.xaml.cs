@@ -1,4 +1,5 @@
 using Microsoft.UI.Xaml;
+using PcOrganizer.App.Helpers;
 
 namespace PcOrganizer.App;
 
@@ -9,6 +10,7 @@ public partial class App : Application
     public App()
     {
         InitializeComponent();
+        ModuleTheme.Install(Resources);
         UnhandledException += (_, e) =>
         {
             e.Handled = true;

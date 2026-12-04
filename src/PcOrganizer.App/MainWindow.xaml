@@ -16,7 +16,7 @@
         </Grid.RowDefinitions>
 
         <!-- Barre de titre personnalisée -->
-        <Grid x:Name="AppTitleBar" Padding="16,0,0,0">
+        <Grid x:Name="AppTitleBar" Padding="16,0,0,0" BorderBrush="{StaticResource ModuleSoftLineBrush}" BorderThickness="0,0,0,1">
             <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
                 <Image Source="Assets/app-256.png" Width="18" Height="18" />
                 <TextBlock Text="PC Organizer" Style="{StaticResource CaptionTextBlockStyle}" VerticalAlignment="Center" />

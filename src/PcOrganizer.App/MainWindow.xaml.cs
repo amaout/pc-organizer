@@ -2,6 +2,7 @@ using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media.Animation;
+using PcOrganizer.App.Helpers;
 using PcOrganizer.App.Views;
 using PcOrganizer.Core.Platform;
 using Windows.Graphics;
@@ -35,7 +36,12 @@ public sealed partial class MainWindow : Window
         if (AppWindow.Presenter is OverlappedPresenter p) { p.PreferredMinimumWidth = 900; p.PreferredMinimumHeight = 600; }
 
         AdminBadge.Visibility = Elevation.IsElevated ? Visibility.Visible : Visibility.Collapsed;
+
+        // Thème Aurora : couleur par module, suit le mode clair / sombre
+        ModuleTheme.AttachWindow(WinRT.Interop.WindowNative.GetWindowHandle(this));
+        RootGrid.ActualThemeChanged += (_, _) => OnThemeChanged();
         ApplyTheme(Services.Settings.Theme);
+        OnThemeChanged();
 
         Services.PendingChanged += (_, count) => UpdateBadge(count);
         UpdateBadge(Services.PendingCount);
@@ -58,9 +64,23 @@ public sealed partial class MainWindow : Window
         };
     }
 
+    private void OnThemeChanged()
+    {
+        bool dark = RootGrid.ActualTheme == ElementTheme.Dark;
+        ModuleTheme.SetDark(dark);
+
+        // Chaque icône du menu garde sa propre couleur, même quand l'élément n'est pas sélectionné
+        foreach (var item in Nav.MenuItems.Concat(Nav.FooterMenuItems).OfType<NavigationViewItem>())
+        {
+            if (item.Tag is string tag && item.Icon is FontIcon icon)
+                icon.Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(ModuleTheme.ColorFor(tag, dark));
+        }
+    }
+
     public void Navigate(string tag)
     {
         if (!Pages.TryGetValue(tag, out var type)) return;
+        ModuleTheme.SetModule(tag);
         if (ContentFrame.CurrentSourcePageType != type)
             ContentFrame.Navigate(type, null, new EntranceNavigationTransitionInfo());
 

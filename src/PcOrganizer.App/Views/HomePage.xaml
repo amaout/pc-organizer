@@ -3,12 +3,12 @@
     x:Class="PcOrganizer.App.Views.HomePage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:vm="using:PcOrganizer.App.ViewModels">
+    xmlns:vm="using:PcOrganizer.App.ViewModels"
+    xmlns:controls="using:PcOrganizer.App.Controls">
 
     <ScrollViewer>
         <StackPanel Padding="32,24" Spacing="16" MaxWidth="1100" HorizontalAlignment="Stretch">
-            <TextBlock Text="{x:Bind VM.Greeting}" Style="{StaticResource PageTitleStyle}" />
-            <TextBlock Text="L'état de ton PC en un coup d'œil." Style="{StaticResource PageSubtitleStyle}" />
+            <controls:PageHeader Module="home" Title="{x:Bind VM.Greeting}" Subtitle="L'état de ton PC en un coup d'œil." />
 
             <!-- Chiffres clés -->
             <Grid ColumnSpacing="12">
@@ -17,19 +17,19 @@
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <Border Style="{StaticResource CardStyle}">
+                <Border Style="{StaticResource StatCardStyle}">
                     <StackPanel Spacing="4">
                         <TextBlock Text="Espace libre (disque système)" Style="{StaticResource StatLabelStyle}" />
                         <TextBlock Text="{x:Bind VM.FreeSpace, Mode=OneWay}" Style="{StaticResource StatValueStyle}" />
                     </StackPanel>
                 </Border>
-                <Border Grid.Column="1" Style="{StaticResource CardStyle}">
+                <Border Grid.Column="1" Style="{StaticResource StatCardStyle}">
                     <StackPanel Spacing="4">
                         <TextBlock Text="Fichiers à ranger" Style="{StaticResource StatLabelStyle}" />
                         <TextBlock Text="{x:Bind VM.ToSort, Mode=OneWay}" Style="{StaticResource StatValueStyle}" />
                     </StackPanel>
                 </Border>
-                <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+                <Border Grid.Column="2" Style="{StaticResource StatCardStyle}">
                     <StackPanel Spacing="4">
                         <TextBlock Text="Actions dans le journal" Style="{StaticResource StatLabelStyle}" />
                         <TextBlock Text="{x:Bind VM.JournalCount, Mode=OneWay}" Style="{StaticResource StatValueStyle}" />
@@ -48,25 +48,25 @@
                     <RowDefinition />
                     <RowDefinition />
                 </Grid.RowDefinitions>
-                <Button Tag="sort" Click="Quick_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="16,12">
+                <Button Tag="sort" Click="Quick_Click" Style="{StaticResource OutlineButtonStyle}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="16,12">
                     <StackPanel Orientation="Horizontal" Spacing="12">
                         <FontIcon Glyph="&#xE8B7;" />
                         <TextBlock Text="Ranger les Téléchargements et le Bureau" />
                     </StackPanel>
                 </Button>
-                <Button Grid.Column="1" Tag="duplicates" Click="Quick_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="16,12">
+                <Button Grid.Column="1" Tag="duplicates" Click="Quick_Click" Style="{StaticResource OutlineButtonStyle}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="16,12">
                     <StackPanel Orientation="Horizontal" Spacing="12">
                         <FontIcon Glyph="&#xE8C8;" />
                         <TextBlock Text="Chercher les doublons" />
                     </StackPanel>
                 </Button>
-                <Button Grid.Row="1" Tag="clean" Click="Quick_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="16,12">
+                <Button Grid.Row="1" Tag="clean" Click="Quick_Click" Style="{StaticResource OutlineButtonStyle}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="16,12">
                     <StackPanel Orientation="Horizontal" Spacing="12">
                         <FontIcon Glyph="&#xE74D;" />
                         <TextBlock Text="Faire le ménage" />
                     </StackPanel>
                 </Button>
-                <Button Grid.Row="1" Grid.Column="1" Tag="startup" Click="Quick_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="16,12">
+                <Button Grid.Row="1" Grid.Column="1" Tag="startup" Click="Quick_Click" Style="{StaticResource OutlineButtonStyle}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="16,12">
                     <StackPanel Orientation="Horizontal" Spacing="12">
                         <FontIcon Glyph="&#xE7E8;" />
                         <TextBlock Text="Accélérer le démarrage" />
@@ -109,7 +109,7 @@
                 <ItemsControl ItemsSource="{x:Bind VM.Recent}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate x:DataType="vm:RecentItem">
-                            <Grid Padding="16,10" ColumnSpacing="12" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="0,0,0,1">
+                            <Grid Padding="16,10" ColumnSpacing="12" BorderBrush="{StaticResource ModuleSoftLineBrush}" BorderThickness="0,0,0,1">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="Auto" />

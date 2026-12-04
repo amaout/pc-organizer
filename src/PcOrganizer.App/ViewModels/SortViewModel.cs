@@ -57,6 +57,8 @@ public sealed partial class SortViewModel : ObservableObject
 
     public string WatchedFolders => string.Join(" · ", Services.Settings.WatchedFolders.Select(f => Path.GetFileName(f.TrimEnd('\\')) is { Length: > 0 } n ? n : f));
 
+    public string WatchedFoldersText => "Dossiers surveillés : " + WatchedFolders;
+
     partial void OnWatchEnabledChanged(bool value)
     {
         Services.Settings.WatchEnabled = value;

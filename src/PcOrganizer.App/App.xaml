@@ -10,16 +10,41 @@
                 <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
             </ResourceDictionary.MergedDictionaries>
 
+            <!-- Thème Aurora : remplis par le code (ModuleTheme) -->
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Default" />
+                <ResourceDictionary x:Key="Light" />
+                <ResourceDictionary x:Key="Dark" />
+            </ResourceDictionary.ThemeDictionaries>
+
+            <!-- Pinceaux du module affiché : leur couleur change à chaque navigation -->
+            <SolidColorBrush x:Key="ModuleBrush" Color="#2563EB" />
+            <SolidColorBrush x:Key="ModuleTintBrush" Color="#1F2563EB" />
+            <SolidColorBrush x:Key="ModuleLineBrush" Color="#8C2563EB" />
+            <SolidColorBrush x:Key="ModuleSoftLineBrush" Color="#462563EB" />
+
             <helpers:InverseBoolToVisibilityConverter x:Key="InverseBool" />
             <helpers:InverseBoolConverter x:Key="InverseBoolBool" />
 
-            <!-- Carte « Fluent » réutilisée sur toutes les pages -->
+            <!-- Carte « Fluent » à bordure colorée, réutilisée sur toutes les pages -->
             <Style x:Key="CardStyle" TargetType="Border">
                 <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
-                <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+                <Setter Property="BorderBrush" Value="{StaticResource ModuleLineBrush}" />
                 <Setter Property="BorderThickness" Value="1" />
                 <Setter Property="CornerRadius" Value="8" />
                 <Setter Property="Padding" Value="16" />
+            </Style>
+
+            <!-- Carte de chiffre clé : trait épais en haut -->
+            <Style x:Key="StatCardStyle" TargetType="Border" BasedOn="{StaticResource CardStyle}">
+                <Setter Property="BorderThickness" Value="1,4,1,1" />
+            </Style>
+
+            <!-- Bouton secondaire à bordure colorée -->
+            <Style x:Key="OutlineButtonStyle" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+                <Setter Property="BorderBrush" Value="{StaticResource ModuleBrush}" />
+                <Setter Property="Foreground" Value="{StaticResource ModuleBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
             </Style>
 
             <Style x:Key="PageTitleStyle" TargetType="TextBlock" BasedOn="{StaticResource TitleTextBlockStyle}">
