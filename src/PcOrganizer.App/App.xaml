@@ -22,6 +22,7 @@
             <SolidColorBrush x:Key="ModuleTintBrush" Color="#1F2563EB" />
             <SolidColorBrush x:Key="ModuleLineBrush" Color="#8C2563EB" />
             <SolidColorBrush x:Key="ModuleSoftLineBrush" Color="#462563EB" />
+            <SolidColorBrush x:Key="ModuleOnAccentBrush" Color="#FFFFFFFF" />
 
             <helpers:InverseBoolToVisibilityConverter x:Key="InverseBool" />
             <helpers:InverseBoolConverter x:Key="InverseBoolBool" />

@@ -30,7 +30,7 @@ public static class ModuleTheme
     public static SolidColorBrush Accent { get; private set; } = new();
     public static SolidColorBrush AccentHover { get; } = new();
     public static SolidColorBrush AccentPressed { get; } = new();
-    public static SolidColorBrush OnAccent { get; } = new();
+    public static SolidColorBrush OnAccent { get; private set; } = new();
     public static SolidColorBrush Tint { get; private set; } = new();
     public static SolidColorBrush Line { get; private set; } = new();
     public static SolidColorBrush SoftLine { get; private set; } = new();
@@ -49,7 +49,7 @@ public static class ModuleTheme
         Tint = (SolidColorBrush)res["ModuleTintBrush"];
         Line = (SolidColorBrush)res["ModuleLineBrush"];
         SoftLine = (SolidColorBrush)res["ModuleSoftLineBrush"];
-        res["ModuleOnAccentBrush"] = OnAccent;
+        OnAccent = (SolidColorBrush)res["ModuleOnAccentBrush"];
 
         // « Lightweight styling » : on remplace les pinceaux d'accent des contrôles standard.
         var overrides = new Dictionary<string, Brush>

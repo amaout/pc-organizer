@@ -22,16 +22,6 @@ public partial class App : Application
             throw;
         }
 
-        try
-        {
-            ModuleTheme.Install(Resources);
-        }
-        catch (Exception ex)
-        {
-            // Le thème n'est pas indispensable : on continue avec les couleurs Windows.
-            CrashLog.Write("ModuleTheme.Install", ex);
-        }
-
         UnhandledException += (_, e) =>
         {
             CrashLog.Write("UI", e.Exception);
@@ -47,6 +37,17 @@ public partial class App : Application
             var cmd = Environment.GetCommandLineArgs();
             string? page = cmd.FirstOrDefault(a => a.StartsWith("--page=", StringComparison.OrdinalIgnoreCase))?["--page=".Length..];
             bool minimized = cmd.Any(a => a.Equals("--minimized", StringComparison.OrdinalIgnoreCase));
+
+            try
+            {
+                // Les ressources ne sont accessibles qu'à partir d'ici (pas dans le constructeur).
+                ModuleTheme.Install(Resources);
+            }
+            catch (Exception ex)
+            {
+                // Le thème n'est pas indispensable : on continue avec les couleurs Windows.
+                CrashLog.Write("ModuleTheme.Install", ex);
+            }
 
             Services.Initialize();
             Window = new MainWindow(page ?? "home");
