@@ -54,7 +54,7 @@
                                     </Grid.ColumnDefinitions>
                                     <StackPanel Spacing="2">
                                         <TextBlock Text="{x:Bind Name}" FontWeight="SemiBold" />
-                                        <TextBlock Text="{x:Bind Extensions}" Style="{StaticResource StatLabelStyle}" TextWrapping="WrapWholeWords" />
+                                        <TextBlock Text="{x:Bind Extensions}" Style="{StaticResource StatLabelStyle}" TextWrapping="WrapWholeWords" TextTrimming="None" MaxLines="0" />
                                         <TextBlock Style="{StaticResource StatLabelStyle}" TextTrimming="CharacterEllipsis">
                                             <Run Text="→" />
                                             <Run Text="{x:Bind Target}" />
@@ -115,12 +115,15 @@
                             </DataTemplate>
                         </ListView.ItemTemplate>
                     </ListView>
-                    <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
-                        <Button Content="Tout décocher" Style="{StaticResource OutlineButtonStyle}" Click="SelectNone_Click" />
-                        <Button Content="Tout cocher" Style="{StaticResource OutlineButtonStyle}" Click="SelectAll_Click" />
-                        <Button Style="{StaticResource AccentButtonStyle}" Content="{x:Bind VM.ValidateText, Mode=OneWay}"
+                    <Grid Grid.Row="3" ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <CheckBox x:Name="SelectAllBox" Content="Tout sélectionner" IsChecked="True" Click="SelectAllBox_Click" VerticalAlignment="Center" />
+                        <Button Grid.Column="1" Style="{StaticResource AccentButtonStyle}" Content="{x:Bind VM.ValidateText, Mode=OneWay}"
                                 IsEnabled="{x:Bind VM.CanValidate, Mode=OneWay}" Click="Validate_Click" />
-                    </StackPanel>
+                    </Grid>
                 </Grid>
             </Border>
         </Grid>

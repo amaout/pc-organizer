@@ -24,9 +24,7 @@ public sealed partial class SortPage : Page
 
     private async void Analyze_Click(object sender, RoutedEventArgs e) => await VM.AnalyzeAsync();
 
-    private void SelectAll_Click(object sender, RoutedEventArgs e) => VM.SelectAll(true);
-
-    private void SelectNone_Click(object sender, RoutedEventArgs e) => VM.SelectAll(false);
+    private void SelectAllBox_Click(object sender, RoutedEventArgs e) => VM.SelectAll(SelectAllBox.IsChecked == true);
 
     private async void Validate_Click(object sender, RoutedEventArgs e)
     {
