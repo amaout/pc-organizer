@@ -47,7 +47,13 @@ public sealed partial class DiskViewModel : ObservableObject
         _cts = new CancellationTokenSource();
         IsScanning = true;
         Status = "Analyse en cours…";
-        var progress = new Progress<string>(p => Status = "Analyse : " + p);
+        int seen = 0;
+        var started = DateTime.Now;
+        var progress = new Progress<string>(p =>
+        {
+            seen += 200;
+            Status = $"Analyse en cours · {Format.Number(seen)} dossiers · {(int)(DateTime.Now - started).TotalSeconds} s · {p}";
+        });
         try
         {
             var root = await new DiskScanner().ScanAsync(SelectedLocation, progress, _cts.Token);
