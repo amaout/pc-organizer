@@ -101,9 +101,11 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Get-ChildItem dist
 
-      - name: Version portable (zip)
+      - name: Version portable (zip) et captures d'écran
         shell: pwsh
-        run: Compress-Archive -Path publish\* -DestinationPath "dist\PcOrganizer-Portable-${{ steps.version.outputs.value }}.zip"
+        run: |
+          Compress-Archive -Path publish\* -DestinationPath "dist\PcOrganizer-Portable-${{ steps.version.outputs.value }}.zip"
+          if (Test-Path screenshots\*.png) { Compress-Archive -Path screenshots\*.png -DestinationPath "dist\Captures-ecran-${{ steps.version.outputs.value }}.zip" }
 
       - name: Mettre en ligne les fichiers du build
         uses: actions/upload-artifact@v4
