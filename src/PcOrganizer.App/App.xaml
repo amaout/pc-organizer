@@ -27,6 +27,11 @@
             <helpers:InverseBoolToVisibilityConverter x:Key="InverseBool" />
             <helpers:InverseBoolConverter x:Key="InverseBoolBool" />
 
+            <!-- Toutes les listes : les lignes occupent toute la largeur (le texte peut passer à la ligne) -->
+            <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            </Style>
+
             <!-- Carte « Fluent » à bordure colorée, réutilisée sur toutes les pages -->
             <Style x:Key="CardStyle" TargetType="Border">
                 <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
