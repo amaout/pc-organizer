@@ -17,7 +17,8 @@ public sealed partial class RuleItem : ObservableObject
     }
 
     public string Name => Rule.Name;
-    public string Extensions => Rule.ExtensionsText;
+    // Sans le point : Windows ne coupe jamais une ligne juste avant un « . »
+    public string Extensions => string.Join("  ·  ", Rule.Extensions.Select(e => e.TrimStart('.').ToUpperInvariant()));
     public string Target => Rule.Target;
 
     [ObservableProperty] private bool _enabled;

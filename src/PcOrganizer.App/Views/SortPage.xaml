@@ -54,7 +54,7 @@
                                     </Grid.ColumnDefinitions>
                                     <StackPanel Spacing="2">
                                         <TextBlock Text="{x:Bind Name}" FontWeight="SemiBold" />
-                                        <TextBlock Text="{x:Bind Extensions}" Style="{StaticResource StatLabelStyle}" TextWrapping="WrapWholeWords" TextTrimming="None" MaxLines="0" />
+                                        <TextBlock Text="{x:Bind Extensions}" Style="{StaticResource StatLabelStyle}" TextWrapping="Wrap" TextTrimming="None" />
                                         <TextBlock Style="{StaticResource StatLabelStyle}" TextTrimming="CharacterEllipsis">
                                             <Run Text="→" />
                                             <Run Text="{x:Bind Target}" />
