@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="PcOrganizer.App.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer>
+        <StackPanel Padding="32,24" Spacing="12" MaxWidth="900" HorizontalAlignment="Left">
+            <TextBlock Text="Réglages" Style="{StaticResource PageTitleStyle}" />
+            <TextBlock Text="Tes réglages sont enregistrés automatiquement." Style="{StaticResource PageSubtitleStyle}" />
+
+            <!-- Surveillance -->
+            <TextBlock Text="Tri automatique" Style="{StaticResource BodyStrongTextBlockStyle}" />
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel Spacing="12">
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="Surveiller les dossiers en temps réel" />
+                            <TextBlock Text="Signale les nouveaux fichiers à ranger. Rien ne bouge sans ta validation." Style="{StaticResource StatLabelStyle}" />
+                        </StackPanel>
+                        <ToggleSwitch HorizontalAlignment="Right" IsOn="{x:Bind VM.WatchEnabled, Mode=TwoWay}" OnContent="" OffContent="" MinWidth="0" />
+                    </Grid>
+                    <TextBlock Text="Dossiers surveillés" Style="{StaticResource StatLabelStyle}" />
+                    <ItemsControl ItemsSource="{x:Bind VM.WatchedFolders}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <Grid ColumnSpacing="8" Padding="0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{x:Bind}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                    <Button Grid.Column="1" Tag="{x:Bind}" Click="RemoveFolder_Click" Padding="6" Background="Transparent" BorderThickness="0" ToolTipService.ToolTip="Retirer">
+                                        <FontIcon Glyph="&#xE711;" FontSize="12" />
+                                    </Button>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <Button Click="AddFolder_Click">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE710;" FontSize="14" />
+                            <TextBlock Text="Ajouter un dossier" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Border>
+
+            <!-- Windows -->
+            <TextBlock Text="Windows" Style="{StaticResource BodyStrongTextBlockStyle}" Margin="0,8,0,0" />
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel Spacing="16">
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="Lancer avec Windows" />
+                            <TextBlock Text="Démarre réduit dans la barre des tâches pour surveiller tes dossiers." Style="{StaticResource StatLabelStyle}" />
+                        </StackPanel>
+                        <ToggleSwitch HorizontalAlignment="Right" IsOn="{x:Bind VM.LaunchAtStartup, Mode=TwoWay}" OnContent="" OffContent="" MinWidth="0" />
+                    </Grid>
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="Rappel de ménage chaque dimanche à 20 h" />
+                            <TextBlock Text="Ouvre PC Organizer pour faire le point. Tâche planifiée Windows." Style="{StaticResource StatLabelStyle}" />
+                        </StackPanel>
+                        <ToggleSwitch HorizontalAlignment="Right" IsOn="{x:Bind VM.WeeklyReminder, Mode=TwoWay}" OnContent="" OffContent="" MinWidth="0" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Apparence -->
+            <TextBlock Text="Apparence" Style="{StaticResource BodyStrongTextBlockStyle}" Margin="0,8,0,0" />
+            <Border Style="{StaticResource CardStyle}">
+                <Grid>
+                    <TextBlock Text="Thème" VerticalAlignment="Center" />
+                    <ComboBox HorizontalAlignment="Right" MinWidth="180" ItemsSource="{x:Bind VM.Themes}" SelectedIndex="{x:Bind VM.ThemeIndex, Mode=TwoWay}" />
+                </Grid>
+            </Border>
+
+            <!-- À propos -->
+            <TextBlock Text="À propos" Style="{StaticResource BodyStrongTextBlockStyle}" Margin="0,8,0,0" />
+            <Border Style="{StaticResource CardStyle}">
+                <Grid>
+                    <StackPanel>
+                        <TextBlock Text="PC Organizer" />
+                        <TextBlock Text="{x:Bind VM.Version}" Style="{StaticResource StatLabelStyle}" />
+                    </StackPanel>
+                    <Button HorizontalAlignment="Right" Content="Ouvrir le dossier des données" Click="OpenData_Click" />
+                </Grid>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

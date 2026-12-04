@@ -1,0 +1,80 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Version
+        id: version
+        shell: pwsh
+        run: |
+          if ("${{ github.ref }}" -like "refs/tags/v*") {
+            $v = "${{ github.ref_name }}".TrimStart("v")
+          } else {
+            $v = "0.1.${{ github.run_number }}"
+          }
+          "value=$v" >> $env:GITHUB_OUTPUT
+          Write-Host "Version : $v"
+
+      - name: Tests
+        run: dotnet test tests/PcOrganizer.Tests/PcOrganizer.Tests.csproj -c Release --logger "console;verbosity=normal"
+
+      - name: Publier l'application (x64, autonome)
+        run: >
+          dotnet publish src/PcOrganizer.App/PcOrganizer.App.csproj
+          -c Release -r win-x64 -p:Platform=x64 --self-contained true
+          -p:Version=${{ steps.version.outputs.value }}
+          -o publish
+
+      - name: Installer Inno Setup
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) {
+            choco install innosetup -y --no-progress
+          }
+
+      - name: Créer l'installateur
+        shell: pwsh
+        run: |
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=${{ steps.version.outputs.value }}" installer\setup.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-ChildItem dist
+
+      - name: Version portable (zip)
+        shell: pwsh
+        run: Compress-Archive -Path publish\* -DestinationPath "dist\PcOrganizer-Portable-${{ steps.version.outputs.value }}.zip"
+
+      - name: Mettre en ligne les fichiers du build
+        uses: actions/upload-artifact@v4
+        with:
+          name: PcOrganizer-${{ steps.version.outputs.value }}
+          path: dist/*
+
+      - name: Publier la release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          name: PC Organizer ${{ steps.version.outputs.value }}
+          body: |
+            Télécharge **PcOrganizer-Setup-${{ steps.version.outputs.value }}.exe** puis lance-le (aucun droit administrateur requis).
+            Windows SmartScreen peut afficher « Windows a protégé votre ordinateur » : clique sur « Informations complémentaires » puis « Exécuter quand même » (l'application n'est pas signée).

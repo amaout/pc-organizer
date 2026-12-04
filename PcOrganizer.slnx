@@ -1,0 +1,12 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Folder Name="/src/">
+    <Project Path="src/PcOrganizer.App/PcOrganizer.App.csproj" />
+    <Project Path="src/PcOrganizer.Core/PcOrganizer.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PcOrganizer.Tests/PcOrganizer.Tests.csproj" />
+  </Folder>
+</Solution>
