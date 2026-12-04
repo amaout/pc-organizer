@@ -54,11 +54,35 @@ public partial class App : Application
             Services.AttachDispatcher(Window.DispatcherQueue);
             Window.Activate();
             if (minimized) Window.Minimize();
+            if (cmd.Any(a => a.Equals("--smoke", StringComparison.OrdinalIgnoreCase))) StartSmokeTour();
         }
         catch (Exception ex)
         {
             CrashLog.Fatal("OnLaunched", ex);
             Exit();
         }
+    }
+
+    /// <summary>Test automatique (build GitHub) : ouvre chaque écran toutes les 4 s puis quitte.</summary>
+    private void StartSmokeTour()
+    {
+        string[] pages = { "home", "sort", "duplicates", "disk", "clean", "startup", "journal", "settings" };
+        int index = 0;
+        Window!.Maximize();
+        var timer = Window.DispatcherQueue.CreateTimer();
+        timer.Interval = TimeSpan.FromSeconds(4);
+        timer.Tick += (t, _) =>
+        {
+            index++;
+            if (index >= pages.Length)
+            {
+                t.Stop();
+                Exit();
+                return;
+            }
+            try { Window.Navigate(pages[index]); }
+            catch (Exception ex) { CrashLog.Write("Navigation " + pages[index], ex); }
+        };
+        timer.Start();
     }
 }

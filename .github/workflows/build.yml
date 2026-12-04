@@ -45,24 +45,47 @@ jobs:
           -p:Version=${{ steps.version.outputs.value }}
           -o publish
 
-      - name: Test de démarrage (l'appli doit rester ouverte 25 s)
+      - name: Test de démarrage et visite des 8 écrans (avec captures)
         shell: pwsh
         env:
           PCORG_SMOKE: "1"
         run: |
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
           $log = "$env:LOCALAPPDATA\PcOrganizer\crash.log"
           Remove-Item $log -ErrorAction SilentlyContinue
+          New-Item -ItemType Directory -Force screenshots | Out-Null
+          $names = "1-accueil","2-tri","3-doublons","4-disque","5-nettoyage","6-demarrage","7-journal","8-reglages"
           $start = Get-Date
-          $p = Start-Process -FilePath "publish\PcOrganizer.exe" -PassThru
-          Start-Sleep -Seconds 25
-          $crashed = $p.HasExited -or (Test-Path $log)
-          if ($p.HasExited) { Write-Host "Processus terminé, code de sortie : $($p.ExitCode)" } else { Stop-Process -Id $p.Id -Force }
+          $p = Start-Process -FilePath "publish\PcOrganizer.exe" -ArgumentList "--smoke" -PassThru
+          Start-Sleep -Milliseconds 3000
+          foreach ($n in $names) {
+            if ($p.HasExited) { break }
+            $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+            $g = [System.Drawing.Graphics]::FromImage($bmp)
+            $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+            $bmp.Save("screenshots\$n.png", [System.Drawing.Imaging.ImageFormat]::Png)
+            $g.Dispose(); $bmp.Dispose()
+            Start-Sleep -Milliseconds 4000
+          }
+          $elapsed = ((Get-Date) - $start).TotalSeconds
+          if (-not $p.WaitForExit(15000)) { Stop-Process -Id $p.Id -Force; Write-Host "La visite ne s'est pas terminée seule" }
+          $crashed = (Test-Path $log) -or ($p.ExitCode -ne 0) -or ($elapsed -lt 28)
+          Write-Host "Durée : $([int]$elapsed) s, code de sortie : $($p.ExitCode)"
           if (Test-Path $log) { Write-Host "----- crash.log -----"; Get-Content $log }
           Get-WinEvent -FilterHashtable @{ LogName = 'Application'; Level = 2; StartTime = $start } -ErrorAction SilentlyContinue |
-            Where-Object { $_.ProviderName -match 'Runtime|Application Error|Windows Error Reporting' } |
+            Where-Object { $_.ProviderName -match 'Runtime|Application Error' } |
             Select-Object -First 5 | ForEach-Object { Write-Host "----- $($_.ProviderName) -----"; Write-Host $_.Message }
-          if ($crashed) { Write-Host "::error::L'application plante au démarrage"; exit 1 }
-          Write-Host "L'application démarre correctement."
+          if ($crashed) { Write-Host "::error::L'application plante (démarrage ou navigation)"; exit 1 }
+          Write-Host "Les 8 écrans s'ouvrent sans erreur."
+
+      - name: Mettre en ligne les captures d'écran
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: captures-${{ steps.version.outputs.value }}
+          path: screenshots/*.png
+          if-no-files-found: ignore
 
       - name: Installer Inno Setup
         shell: pwsh

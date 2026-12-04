@@ -54,6 +54,11 @@ public sealed partial class MainWindow : Window
         if (AppWindow.Presenter is OverlappedPresenter p) p.Minimize();
     }
 
+    public void Maximize()
+    {
+        if (AppWindow.Presenter is OverlappedPresenter p) p.Maximize();
+    }
+
     public void ApplyTheme(string theme)
     {
         RootGrid.RequestedTheme = theme switch
