@@ -45,6 +45,25 @@ jobs:
           -p:Version=${{ steps.version.outputs.value }}
           -o publish
 
+      - name: Test de démarrage (l'appli doit rester ouverte 25 s)
+        shell: pwsh
+        env:
+          PCORG_SMOKE: "1"
+        run: |
+          $log = "$env:LOCALAPPDATA\PcOrganizer\crash.log"
+          Remove-Item $log -ErrorAction SilentlyContinue
+          $start = Get-Date
+          $p = Start-Process -FilePath "publish\PcOrganizer.exe" -PassThru
+          Start-Sleep -Seconds 25
+          $crashed = $p.HasExited -or (Test-Path $log)
+          if ($p.HasExited) { Write-Host "Processus terminé, code de sortie : $($p.ExitCode)" } else { Stop-Process -Id $p.Id -Force }
+          if (Test-Path $log) { Write-Host "----- crash.log -----"; Get-Content $log }
+          Get-WinEvent -FilterHashtable @{ LogName = 'Application'; Level = 2; StartTime = $start } -ErrorAction SilentlyContinue |
+            Where-Object { $_.ProviderName -match 'Runtime|Application Error|Windows Error Reporting' } |
+            Select-Object -First 5 | ForEach-Object { Write-Host "----- $($_.ProviderName) -----"; Write-Host $_.Message }
+          if ($crashed) { Write-Host "::error::L'application plante au démarrage"; exit 1 }
+          Write-Host "L'application démarre correctement."
+
       - name: Installer Inno Setup
         shell: pwsh
         run: |
