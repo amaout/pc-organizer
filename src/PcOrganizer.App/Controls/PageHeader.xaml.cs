@@ -17,7 +17,7 @@ public sealed partial class PageHeader : UserControl
     }
     public static readonly DependencyProperty ModuleProperty = DependencyProperty.Register(
         nameof(Module), typeof(string), typeof(PageHeader),
-        new PropertyMetadata("home", (d, e) => ((PageHeader)d).IconElement.Glyph = ModuleTheme.Glyph((string)e.NewValue)));
+        new PropertyMetadata(null, (d, e) => ((PageHeader)d).IconElement.Glyph = ModuleTheme.Glyph((string)e.NewValue)));
 
     public string Title
     {

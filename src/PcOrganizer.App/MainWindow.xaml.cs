@@ -43,6 +43,18 @@ public sealed partial class MainWindow : Window
         ApplyTheme(Services.Settings.Theme);
         OnThemeChanged();
 
+        // Nom en français quelle que soit la langue de Windows
+        Nav.Loaded += (_, _) =>
+        {
+            if (Nav.SettingsItem is NavigationViewItem settings)
+            {
+                settings.Content = "Réglages";
+                settings.Tag = "settings";
+                if (settings.Icon is FontIcon icon)
+                    icon.Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(ModuleTheme.ColorFor("settings", RootGrid.ActualTheme == ElementTheme.Dark));
+            }
+        };
+
         Services.PendingChanged += (_, count) => UpdateBadge(count);
         UpdateBadge(Services.PendingCount);
 
